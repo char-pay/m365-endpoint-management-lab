@@ -39,3 +39,25 @@ After syncing the VM, the policy reported a successful deployment and access to 
 
 ![Control Panel access restricted](../screenshots/device-management/control-panel-blocked.png)
 *Control panel blocked on VM*
+
+
+### Removing the policy
+
+The group assignment (`SG-Win-Test-Devices`) was removed from the configuration policy. The policy's assignment report showed zero assignments, but Control Panel and Settings remained blocked on the VM, and device syncs reported no policy updates. Several syncs over a longer period did not change this.
+
+A second policy was created to explicitly set the Control Panel restriction to Disabled (`Reverse-DisableControlPanel`) and assigned to the same device group. After syncing, access to Control Panel and Settings returned.
+
+![Control Panel accessible again](../screenshots/device-management/control-panel-restored.png)
+*Control Panel opening on the VM after the reversal policy applied*
+
+Two changes were made close together, so it can't be determined whether the reversal policy was necessary or whether the original removal would have taken effect given more time.
+
+### Scope of the setting
+
+The setting is user-scoped in the Intune admin centre, although the policy was assigned to a device group. The assignment determines which devices receive the policy, while the setting applies to the signed-in user.
+
+On the VM, the `NoControlPanel` value was absent from `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`. An MDM diagnostic report listed the `ADMX_ControlPanel` settings, but did not make clear whether a value was currently applied. Local Group Policy showed the setting as Not configured, which is expected because Intune delivers settings through the MDM channel rather than local policy.
+
+### Cleanup
+
+Both policies were deleted, the original first and then the reversal policy. Control Panel and Settings remained accessible afterwards, and subsequent syncs reported no policy updates.
