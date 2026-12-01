@@ -101,3 +101,60 @@ The firewall was then re-enabled and the device returned to compliant.
 
 ![Device compliant again](../screenshots/device-management/device-compliant-restored.png)
 *Device compliant after re-enabling the firewall*
+
+### Multiple compliance policies
+
+With more than one compliance policy applied, the device's overall status is non-compliant if it fails any of them. The device passed the default policy but failed the firewall policy, and was reported non-compliant overall.
+
+When the assignment was removed from the firewall policy, the device kept showing that policy with its last compliance result, and the overall status stayed compliant despite the Domain Firewall being off. Several syncs and a long wait did not change this. Different views (the policy's device list, the device overview and the Entra Compliant column) were in disagreement. After the assignment was restored, the device reported non-compliant straight after the next sync. Removing an assignment was therefore not a way to change a device's compliance state, and turning the firewall off while the policy was assigned was used instead.
+
+## Conditional Access
+
+A Conditional Access policy was created to block Alex's sign-in when the device is non-compliant, which gives the compliance policy an effect. Security defaults were turned off in the tenant beforehand.
+
+![Security defaults disabled](../screenshots/device-management/sec-def-disabled.png)
+*Security defaults disabled*
+
+### Policy configuration
+
+`CA-AllResources-RequireCompliantDevice`:
+
+- **Users:** Alex Morgan included, administrator account excluded to avoid a lockout.
+- **Target resources:** All resources. Selecting individual cloud apps wasn't available with the permissions in this tenant. Exchange Online wasn't usable as a target in any case, since the tenant has no mailboxes.
+- **Grant:** Require device to be marked as compliant.
+- **State:** Report-only initially.
+
+![CA policy created](../screenshots/device-management/ca-policy.png)
+*Conditional Access policy*
+
+### Report-only test
+
+With the Domain Firewall off and the device non-compliant, Alex could still open the Azure portal, as expected in report-only mode. The sign-in log showed the policy as `Report-only: Failure` on the entry's Report-only tab, while the Conditional Access column in the list showed `Not Applied`.
+
+![Report-only failure](../screenshots/device-management/ca-report-only-failure.png)
+*Report-only result in the sign-in log*
+
+### Enforcement
+
+The policy was switched to On. Signing in to the Azure portal as Alex on the non-compliant VM was blocked with error 53000. The user was redirected to the Company Portal, which listed the failing requirement (firewall must be enabled).
+
+![Sign-in blocked](../screenshots/device-management/ca-signin-blocked.png)
+*Blocked sign-in in the log*
+
+![Company Portal noncompliance page](../screenshots/device-management/ca-azure-blocked.png)
+*Company Portal listing the failing compliance requirement*
+
+Other background sign-ins for Alex (Edge sync, OneDrive, Exchange services) also failed during this period, which fits a policy applied to all resources.
+
+### Recovery
+
+The firewall was re-enabled and the device returned to compliant. Signing in to the Azure portal as Alex in a fresh private window then succeeded.
+
+![Access restored](../screenshots/device-management/ca-access-back.png)
+*Alex signed in to the Azure portal after the device was compliant again*
+
+The log entry for this sign-in appeared well after the sign-in itself. Sign-in logs and compliance status both lagged behind changes on the device, so each test step needed a wait before the result was reliable.
+
+### Cleanup
+
+The assignment was removed from the firewall compliance policy, and then the policy was deleted. The Conditional Access policy was then permanently deleted.
