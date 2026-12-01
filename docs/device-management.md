@@ -20,7 +20,9 @@ Verified that the device appeared in Intune and the device reported as compliant
 
 ## Device configuration
 
-### Control Panel restriction
+### Configuration policy (Control Panel restriction)
+
+Restricting Control Panel and Settings access with a configuration policy
 
 Created `WIN-Test-DisableControlPanel` configuration policy using the Intune settings catalog and assigned it to `SG-Win-Test-Devices` security group.
 
@@ -61,3 +63,41 @@ On the VM, the `NoControlPanel` value was absent from `HKCU\Software\Microsoft\W
 ### Cleanup
 
 Both policies were deleted, the original first and then the reversal policy. Control Panel and Settings remained accessible afterwards, and subsequent syncs reported no policy updates.
+
+## Compliance policy 
+
+A Compliance Policy was made and assigned to the `SG-Employees` group. The policy required the device to have its firewall enabled.
+
+![Compliance Policy creation](../screenshots/device-management/compliance-policy.png)
+*Compliance Policy creation*
+
+The Alex Morgan user is a member of `SG-Employees` and is signed in on the guest VM, so the policy applies to the endpoint.
+
+The policy showed up after signing out of the Alex account on the VM, however it is likely a timing coincidence.
+
+
+### Compliance status
+
+A default compliance policy was already present and reported the device as non-compliant, because no other compliance policy was assigned. Once the new policy reached the device, the default policy reported compliant.
+
+![Default compliance policy](../screenshots/device-management/default-compliance.png)
+*Default compliance policy*
+
+### Applying the firewall compliance policy
+
+The firewall setting initially reported an Error status (`2016345612`, SyncML 500) even though the firewall was enabled. The error cleared on its own after some time and the setting then reported compliant. A cause could not be determined.
+
+![Firewall compliant](../screenshots/device-management/firewall-compliant.png)
+*Firewall setting compliant*
+
+### Testing compliance
+
+The Domain Firewall was turned off on the VM. After a sync and roughly 10 minutes, the setting reported non-compliant, and the device overview followed shortly after.
+
+![Firewall non-compliant](../screenshots/device-management/device-not-compliant.png)
+*Firewall setting non-compliant*
+
+The firewall was then re-enabled and the device returned to compliant.
+
+![Device compliant again](../screenshots/device-management/device-compliant-restored.png)
+*Device compliant after re-enabling the firewall*
