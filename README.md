@@ -1,8 +1,5 @@
 # Microsoft 365 & Endpoint Management Lab
 
-> [!NOTE]
-> **⚠️ Work in progress.** Documentation is being added as completed.
-
 ## Overview
 
 A home lab covering Microsoft 365 administration, Microsoft Entra ID and Intune. A Windows 11 VM (VirtualBox) is joined to a Microsoft Entra ID test tenant and managed through Intune, with the setup, testing and troubleshooting documented throughout.
@@ -14,6 +11,7 @@ A home lab covering Microsoft 365 administration, Microsoft Entra ID and Intune.
 - Device configuration policies
 - Compliance policies
 - Conditional Access (report-only, then enforced)
+- Application deployment
 - Troubleshooting notes
 
 ## Technologies
