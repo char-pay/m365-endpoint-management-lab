@@ -28,5 +28,4 @@ A home lab covering Microsoft 365 administration, Microsoft Entra ID and Intune.
 
 ## Planned
 
-- Application deployment
 - Eventual further extension (TBD)
