@@ -85,7 +85,7 @@ A default compliance policy was already present and reported the device as non-c
 
 ### Applying the firewall compliance policy
 
-The firewall setting initially reported an Error status (`2016345612`, SyncML 500) even though the firewall was enabled. The error cleared on its own after some time and the setting then reported compliant. A cause could not be determined.
+The firewall setting initially reported an Error status (`2016345612`, SyncML 500) even though the firewall was enabled. The error cleared on its own after some time and the setting then reported compliant. A cause could not be determined. See [troubleshooting documentation](troubleshooting.md/#firewall-compliance-setting-reported-error-2016345612).
 
 ![Firewall compliant](../screenshots/device-management/firewall-compliant.png)
 *Firewall setting compliant*
