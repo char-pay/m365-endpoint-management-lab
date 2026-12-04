@@ -25,6 +25,7 @@ A home lab covering Microsoft 365 administration, Microsoft Entra ID and Intune.
 - [Windows VM setup](docs/windows-vm.md)
 - [Identity management](docs/identity-management.md)
 - [Device management](docs/device-management.md)
+- [Application deployment](docs/app-deployment.md)
 - [Troubleshooting](docs/troubleshooting.md)
 
 ## Planned
