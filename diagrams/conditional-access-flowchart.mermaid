@@ -1,0 +1,12 @@
+flowchart TD
+    Start([Start]) --> A[/User sign-in:<br/>Alex Morgan on Win 11 VM/]
+    A --> B[Conditional Access evaluates<br/>CA-AllResources-RequireCompliantDevice]
+    B --> C{Device marked compliant in Intune?}
+    C -->|Yes| D[Grant access to all resources]
+    D --> End([End])
+    C -->|No| E[Block sign-in:<br/>Error 53000]
+    E --> F[/Redirect to Company Portal:<br/>shows failing requirement/]
+    F --> G[User re-enables Domain Firewall]
+    G --> H[Device syncs, Intune re-evaluates firewall compliance]
+    H --> I[Device status returns to compliant after a delay]
+    I --> A
